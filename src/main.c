@@ -37,6 +37,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <lpc_mapper.h>
 #include <modxo.h>
 #include <modxo_pinout.h>
+#include <modxo/modxo_ports.h>
 #include <ws2812.h>
 #include <serirq.h>
 #include <legacy_display.h>
@@ -179,9 +180,9 @@ void register_handlers()
     modxo_register_handler(&uart_16550_hdlr);
     modxo_register_handler(&config_nvm_hdlr);
     modxo_register_handler(&ws2812_hdlr);
-#if MODXO_VARIANT != MODXO_VARIANT_R3MUX
-    modxo_register_handler(&serirq_hdlr);
-#endif
+    if(MODXO_VARIANT != MODXO_VARIANT_R3MUX) {
+        modxo_register_handler(&serirq_hdlr);
+    }
     modxo_register_handler(&legacy_display_hdlr);
 }
 
